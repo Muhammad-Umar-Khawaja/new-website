@@ -53,7 +53,6 @@ import {
   SiGraphql,
   SiHtml5,
   SiJavascript,
-  SiLinkedin,
   SiMongodb,
   SiMui,
   SiMysql,
@@ -66,7 +65,6 @@ import {
   SiSocketdotio,
   SiTailwindcss,
   SiTypescript,
-  SiX,
 } from "react-icons/si";
 
 export const Icons = {
@@ -126,8 +124,6 @@ export const Icons = {
   tailwindcss: SiTailwindcss,
   typescript: SiTypescript,
   gmail: SiGmail,
-  twitter: SiX,
-  linkedin: SiLinkedin,
   userFill: BiSolidUser,
   work: HiBriefcase,
   gitHub: ({ ...props }: LucideProps) => (
@@ -172,6 +168,7 @@ export const Icons = {
       </svg>
     </div>
   ),
+  sparkles: Sparkles,
   retro: Palette,
   cyberpunk: Zap,
   paper: Scroll,

@@ -1,6 +1,10 @@
 export const routesConfig: any = {
   mainNav: [
     {
+      title: "Services",
+      href: "/#services",
+    },
+    {
       title: "Projects",
       href: "/projects",
     },

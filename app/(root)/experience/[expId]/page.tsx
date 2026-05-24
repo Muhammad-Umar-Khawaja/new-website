@@ -27,8 +27,10 @@ const getYearFromDate = (date: Date): string => {
 // Helper function to get duration text
 const getDurationText = (
   startDate: Date,
-  endDate: Date | "Present"
+  endDate: Date | "Present",
+  duration?: string
 ): string => {
+  if (duration) return duration;
   const startYear = getYearFromDate(startDate);
   const endYear =
     typeof endDate === "string" ? "Present" : getYearFromDate(endDate);
@@ -192,7 +194,8 @@ export default async function ExperienceDetailPage({
                     <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-primary/10 text-primary border border-primary/20">
                       {getDurationText(
                         experience.startDate,
-                        experience.endDate
+                        experience.endDate,
+                        experience.duration
                       )}
                     </span>
                   </div>

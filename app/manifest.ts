@@ -2,23 +2,22 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Naman Barkiya | Applied AI Engineer",
-    short_name: "Naman Barkiya",
-    description:
-      "Naman Barkiya - Applied AI Engineer working at the intersection of AI, data, and scalable software systems.",
+    name: "Neural Scale – AI & Engineering Freelance Services",
+    short_name: "Neural Scale",
+    description: "Neural Scale – AI & Engineering Freelance Services",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
     theme_color: "#000000",
     icons: [
       {
-        src: "/favicon.ico",
-        sizes: "64x64",
+        src: "/neural-scale-logo.png",
+        sizes: "1024x1024",
         type: "image/png",
       },
       {
-        src: "/favicon.ico",
-        sizes: "64x64",
+        src: "/neural-scale-logo.png",
+        sizes: "1024x1024",
         type: "image/png",
         purpose: "maskable",
       },
@@ -26,10 +25,10 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: [
       "portfolio",
       "ai",
-      "software engineering",
+      "engineering services",
       "machine learning",
-      "developer",
-      "web development",
+      "fpga",
+      "automation",
     ],
     lang: "en",
     dir: "ltr",

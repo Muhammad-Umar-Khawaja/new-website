@@ -59,13 +59,6 @@ export async function generateMetadata({
           },
         ],
       },
-      twitter: {
-        card: "summary_large_image",
-        title: post.title,
-        description: post.description,
-        images: [ogImage],
-        creator: `@${siteConfig.username}`,
-      },
       robots: {
         index: true,
         follow: true,
@@ -111,7 +104,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       "@type": "Person",
       name: siteConfig.authorName,
       url: siteConfig.url,
-      sameAs: [siteConfig.links.github, siteConfig.links.twitter],
+      sameAs: [siteConfig.links.github].filter(Boolean),
     },
     publisher: {
       "@type": "Person",
@@ -132,7 +125,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     inLanguage: "en-US",
     isPartOf: {
       "@type": "Blog",
-      name: `${siteConfig.authorName}'s Blog`,
+      name: `${siteConfig.brandName} Blog`,
       url: `${siteConfig.url}/blogs`,
     },
   };
@@ -308,12 +301,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <div className="text-sm text-muted-foreground">
               Written by{" "}
               <Link
-                href={siteConfig.links.twitter}
+                href={siteConfig.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium text-foreground hover:text-primary transition-colors"
               >
-                {siteConfig.authorName}
+                {siteConfig.brandName}
               </Link>
             </div>
           </footer>

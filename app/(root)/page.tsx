@@ -13,20 +13,24 @@ import ExperienceCard from "@/components/experience/experience-card";
 import ProjectCard from "@/components/projects/project-card";
 import SkillsCard from "@/components/skills/skills-card";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { certifications } from "@/config/certifications";
 import { featuredContributions } from "@/config/contributions";
+import { education } from "@/config/education";
 import { experiences } from "@/config/experience";
 import { pagesConfig } from "@/config/pages";
 import { featuredProjects } from "@/config/projects";
+import { services } from "@/config/services";
 import { siteConfig } from "@/config/site";
 import { featuredSkills } from "@/config/skills";
 import { getFeaturedBlogs } from "@/lib/blogs";
 import { cn } from "@/lib/utils";
-import profileImg from "@/public/profile-img.jpg";
+import profileImg from "@/public/profile.png";
 
 export const metadata: Metadata = {
-  title: `${pagesConfig.home.metadata.title}`,
-  description:
-    "Naman Barkiya - Applied AI Engineer working at the intersection of AI, data, and scalable software systems. Explore my projects, experience, and contributions.",
+  title: {
+    absolute: siteConfig.name,
+  },
+  description: siteConfig.description,
   alternates: {
     canonical: siteConfig.url,
   },
@@ -34,34 +38,31 @@ export const metadata: Metadata = {
 
 export default function IndexPage() {
   const featuredBlogs = getFeaturedBlogs();
-  // Structured data for personal portfolio
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: siteConfig.authorName,
     url: siteConfig.url,
-    image: siteConfig.ogImage,
-    jobTitle: "Applied AI Engineer",
-    sameAs: [siteConfig.links.github, siteConfig.links.twitter],
+    image: `${siteConfig.url}${siteConfig.profileImage}`,
+    jobTitle: "AI Engineer, FPGA & Embedded Systems Specialist",
+    email: siteConfig.email,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Rawalpindi",
+      addressCountry: "Pakistan",
+    },
+    sameAs: [siteConfig.links.github].filter(Boolean),
   };
 
-  // Structured data for website as a software application (template)
-  const softwareSchema = {
+  const serviceSchema = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "Next.js Portfolio Template",
-    applicationCategory: "DeveloperApplication",
-    operatingSystem: "Web",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
-    author: {
-      "@type": "Person",
-      name: siteConfig.authorName,
-      url: siteConfig.url,
-    },
+    "@type": "ProfessionalService",
+    name: siteConfig.brandName,
+    url: siteConfig.url,
+    description: siteConfig.description,
+    areaServed: "Worldwide",
+    email: siteConfig.email,
+    founder: siteConfig.authorName,
   };
 
   return (
@@ -72,9 +73,9 @@ export default function IndexPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
       />
       <Script
-        id="schema-software"
+        id="schema-service"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
 
       <section className="space-y-6 pb-8 pt-6 mb-0 md:pb-12 md:py-20 lg:py-32 h-screen flex items-center">
@@ -85,7 +86,7 @@ export default function IndexPage() {
             width={100}
             sizes="100vw"
             className="bg-primary rounded-full mb-0 h-auto md:mb-2 w-[60%] max-w-[16rem] border-8 border-primary"
-            alt="Naman Barkiya - Applied AI Engineer Portfolio"
+            alt="Neural Scale - AI and Engineering Freelance Services"
             priority
           />
           <AnimatedText
@@ -93,19 +94,21 @@ export default function IndexPage() {
             delay={0.2}
             className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl"
           >
-            Naman Barkiya
+            Muhammad Umar Khawaja
           </AnimatedText>
           <AnimatedText
             as="h3"
             delay={0.4}
             className="font-heading text-base sm:text-xl md:text-xl lg:text-2xl"
           >
-            Applied AI Engineer
+            AI Engineer · FPGA & Embedded Systems · Automation Specialist
           </AnimatedText>
           <div className="mt-4 max-w-[42rem] text-center">
             <p className="leading-normal text-muted-foreground text-sm sm:text-base">
-              Software engineer working at the intersection of AI, data, and
-              scalable software systems.
+              Electrical Engineering student at NUST (CGPA 3.85) with hands-on
+              experience in FPGA design, embedded systems, AI automation, and
+              intelligent workflow engineering. Co-founder of Neural Scale —
+              delivering cutting-edge AI and engineering freelance services.
             </p>
           </div>
 
@@ -130,7 +133,7 @@ export default function IndexPage() {
                     size: "lg",
                   })
                 )}
-                aria-label="Contact Naman Barkiya"
+                aria-label="Contact Muhammad Umar Khawaja"
               >
                 <Icons.contact className="w-4 h-4 mr-2" /> Contact
               </Link>
@@ -141,6 +144,50 @@ export default function IndexPage() {
           </AnimatedText>
         </div>
       </section>
+      <AnimatedSection
+        direction="up"
+        className="container space-y-6 py-10 my-14"
+        id="services"
+      >
+        <div className="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center">
+          <AnimatedText
+            as="h2"
+            className="font-heading text-3xl leading-[1.1] sm:text-3xl md:text-6xl"
+          >
+            Services
+          </AnimatedText>
+          <AnimatedText
+            as="p"
+            delay={0.2}
+            className="max-w-[85%] leading-normal text-muted-foreground sm:text-lg sm:leading-7"
+          >
+            AI automation, FPGA design, and embedded engineering services for
+            teams that need practical systems built well.
+          </AnimatedText>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full items-stretch">
+          {services.map((service, index) => (
+            <AnimatedSection
+              key={service.title}
+              delay={0.1 * (index + 1)}
+              direction="up"
+              className="h-full"
+            >
+              <div className="relative rounded-lg border bg-background p-2 h-full">
+                <div className="flex min-h-[210px] flex-col justify-between rounded-md p-6">
+                  <Icons.sparkles size={42} />
+                  <div className="space-y-2">
+                    <h3 className="font-bold">{service.title}</h3>
+                    <p className="text-sm text-muted-foreground">
+                      {service.description}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </AnimatedSection>
+          ))}
+        </div>
+      </AnimatedSection>
       <AnimatedSection
         direction="up"
         className="container space-y-6 bg-muted py-10 my-14"
@@ -319,6 +366,99 @@ export default function IndexPage() {
             </Button>
           </Link>
         </AnimatedText>
+      </AnimatedSection>
+      <AnimatedSection
+        direction="up"
+        className="container space-y-6 py-10 my-14"
+        id="education"
+      >
+        <div className="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center">
+          <AnimatedText
+            as="h2"
+            className="font-heading text-3xl leading-[1.1] sm:text-3xl md:text-6xl"
+          >
+            Education
+          </AnimatedText>
+          <AnimatedText
+            as="p"
+            delay={0.2}
+            className="max-w-[85%] leading-normal text-muted-foreground sm:text-lg sm:leading-7"
+          >
+            Academic foundation in electrical engineering, digital systems, and
+            intelligent automation.
+          </AnimatedText>
+        </div>
+        <div className="mx-auto grid justify-center gap-4 sm:grid-cols-2">
+          {education.map((item, index) => (
+            <AnimatedSection
+              key={item.degree}
+              delay={0.1 * (index + 1)}
+              direction="up"
+              className="h-full"
+            >
+              <div className="relative rounded-lg border bg-background p-2 h-full">
+                <div className="flex min-h-[190px] flex-col justify-between rounded-md p-6">
+                  <Icons.post size={42} />
+                  <div className="space-y-2">
+                    <h3 className="font-bold">{item.degree}</h3>
+                    <p className="text-sm text-muted-foreground">
+                      {item.institution}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {item.duration}
+                    </p>
+                    {item.details && (
+                      <p className="text-sm text-muted-foreground">
+                        {item.details}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </AnimatedSection>
+          ))}
+        </div>
+      </AnimatedSection>
+      <AnimatedSection
+        direction="up"
+        className="container space-y-6 bg-muted py-10 my-14"
+        id="certifications"
+      >
+        <div className="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center">
+          <AnimatedText
+            as="h2"
+            className="font-heading text-3xl leading-[1.1] sm:text-3xl md:text-6xl"
+          >
+            Certifications
+          </AnimatedText>
+          <AnimatedText
+            as="p"
+            delay={0.2}
+            className="max-w-[85%] leading-normal text-muted-foreground sm:text-lg sm:leading-7"
+          >
+            Focused learning across AI, machine learning, and computer
+            architecture.
+          </AnimatedText>
+        </div>
+        <div className="mx-auto grid justify-center gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {certifications.map((certification, index) => (
+            <AnimatedSection
+              key={certification.title}
+              delay={0.1 * (index + 1)}
+              direction="up"
+              className="h-full"
+            >
+              <div className="relative rounded-lg border bg-background p-2 h-full">
+                <div className="flex min-h-[150px] flex-col justify-between rounded-md p-6">
+                  <Icons.star size={34} />
+                  <h3 className="font-bold text-sm">
+                    {certification.title}
+                  </h3>
+                </div>
+              </div>
+            </AnimatedSection>
+          ))}
+        </div>
       </AnimatedSection>
     </ClientPageWrapper>
   );

@@ -16,8 +16,10 @@ const getYearFromDate = (date: Date): string => {
 // Helper function to get duration text
 const getDurationText = (
   startDate: Date,
-  endDate: Date | "Present"
+  endDate: Date | "Present",
+  duration?: string
 ): string => {
+  if (duration) return duration;
   const startYear = getYearFromDate(startDate);
   const endYear =
     typeof endDate === "string" ? "Present" : getYearFromDate(endDate);
@@ -67,7 +69,11 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({ experience }) => {
             </div>
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20">
-                {getDurationText(experience.startDate, experience.endDate)}
+                {getDurationText(
+                  experience.startDate,
+                  experience.endDate,
+                  experience.duration
+                )}
               </span>
             </div>
           </div>

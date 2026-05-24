@@ -17,8 +17,10 @@ const getYearFromDate = (date: Date): string => {
 // Helper function to get duration text
 const getDurationText = (
   startDate: Date,
-  endDate: Date | "Present"
+  endDate: Date | "Present",
+  duration?: string
 ): string => {
+  if (duration) return duration;
   const startYear = getYearFromDate(startDate);
   const endYear =
     typeof endDate === "string" ? "Present" : getYearFromDate(endDate);
@@ -67,7 +69,8 @@ const Timeline: React.FC<TimelineProps> = ({ experiences }) => {
                     <span className="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-primary/10 text-primary border border-primary/20 w-fit">
                       {getDurationText(
                         experience.startDate,
-                        experience.endDate
+                        experience.endDate,
+                        experience.duration
                       )}
                     </span>
                   </div>

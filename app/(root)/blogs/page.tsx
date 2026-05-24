@@ -25,16 +25,9 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: `${siteConfig.authorName} Blog`,
+        alt: `${siteConfig.brandName} Blog`,
       },
     ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${pagesConfig.blogs.metadata.title} | ${siteConfig.name}`,
-    description: pagesConfig.blogs.metadata.description,
-    images: [siteConfig.ogImage],
-    creator: `@${siteConfig.username}`,
   },
 };
 
@@ -45,7 +38,7 @@ export default function BlogsPage() {
   const blogListSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: `${siteConfig.authorName} — Blog`,
+    name: `${siteConfig.brandName} Blog`,
     description: pagesConfig.blogs.metadata.description,
     url: `${siteConfig.url}/blogs`,
     isPartOf: {
@@ -60,7 +53,7 @@ export default function BlogsPage() {
     },
     mainEntity: {
       "@type": "Blog",
-      name: `${siteConfig.authorName}'s Blog`,
+      name: `${siteConfig.brandName} Blog`,
       description: pagesConfig.blogs.metadata.description,
       url: `${siteConfig.url}/blogs`,
       author: {

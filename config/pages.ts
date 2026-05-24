@@ -8,78 +8,80 @@ type PagesConfig = {
       title: string;
       description: string;
     };
-    // featuredDescription: string;
   };
 };
 
 export const pagesConfig: PagesConfig = {
   home: {
     title: "Home",
-    description: "Welcome to my portfolio website.",
+    description: "AI and engineering freelance services by Neural Scale.",
     metadata: {
-      title: "Home",
-      description: "Naman Barkiya's portfolio website.",
+      title: "Neural Scale – AI & Engineering Freelance Services",
+      description: "Neural Scale – AI & Engineering Freelance Services",
     },
   },
   skills: {
     title: "Skills",
-    description: "Key skills that define my professional identity.",
+    description:
+      "Technical strengths across AI, automation, FPGA, and embedded systems.",
     metadata: {
       title: "Skills",
       description:
-        "Naman Barkiya's key skills that define his professional identity.",
+        "Neural Scale skills across AI automation, programming, FPGA, embedded systems, and engineering tools.",
     },
   },
   projects: {
     title: "Projects",
-    description: "Showcasing impactful projects and technical achievements.",
+    description: "Selected AI, FPGA, embedded, and research projects.",
     metadata: {
       title: "Projects",
-      description: "Naman Barkiya's projects in building web applications.",
+      description:
+        "Muhammad Umar Khawaja's AI, FPGA, embedded, and engineering projects.",
     },
   },
   contact: {
     title: "Contact",
-    description: "Let's connect and explore collaborations.",
+    description: "Let's connect and build intelligent engineering systems.",
     metadata: {
       title: "Contact",
-      description: "Contact Naman Barkiya.",
+      description:
+        "Contact Neural Scale for AI and engineering freelance services.",
     },
   },
   contributions: {
     title: "Contributions",
-    description: "Open-source contributions and community involvement.",
+    description: "Service work and technical initiatives from Neural Scale.",
     metadata: {
       title: "Contributions",
-      description:
-        "Naman Barkiya's open-source contributions and community involvement.",
+      description: "Neural Scale service work and technical initiatives.",
     },
   },
   resume: {
     title: "Resume",
-    description: "Naman Barkiya's resume.",
+    description: "Muhammad Umar Khawaja's resume.",
     metadata: {
       title: "Resume",
-      description: "Naman Barkiya's resume.",
+      description: "Muhammad Umar Khawaja's resume.",
     },
   },
   blogs: {
     title: "Blogs",
     description:
-      "Thoughts on AI, software engineering, and building in public.",
+      "Notes on AI automation, FPGA systems, and engineering delivery.",
     metadata: {
       title: "Blogs",
       description:
-        "Naman Barkiya's blog — thoughts on AI, software engineering, and building in public.",
+        "Neural Scale notes on AI automation, FPGA systems, embedded engineering, and workflow design.",
     },
   },
   experience: {
     title: "Experience",
-    description: "Professional journey and career timeline.",
+    description:
+      "Hands-on engineering, social development, and technical delivery experience.",
     metadata: {
       title: "Experience",
       description:
-        "Naman Barkiya's professional journey and experience timeline.",
+        "Muhammad Umar Khawaja's engineering and internship experience timeline.",
     },
   },
 };

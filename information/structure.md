@@ -167,7 +167,8 @@ This is the folder structure of the whole application
 │ │ ├── app_7.webp
 │ │ └── logo.png
 │ ├── logo.png
-│ ├── profile-img.jpg
+│ ├── profile.png
+│ ├── neural-scale-logo.png
 │ ├── next.svg
 │ └── vercel.svg
 ├── tailwind.config.js
